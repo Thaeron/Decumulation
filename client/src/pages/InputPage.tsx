@@ -51,8 +51,12 @@ export default function InputPage({ input, onChange, onRun, loading, error }: Pr
             <select
               value={input.personal.province}
               onChange={e => {
-                setPersonal({ province: e.target.value });
-                setAccounts({ lifJurisdiction: e.target.value });
+                const val = e.target.value;
+                onChange({
+                  ...input,
+                  personal: { ...input.personal, province: val },
+                  accounts: { ...input.accounts, lifJurisdiction: val }
+                });
               }}
             >
               {PROVINCE_OPTIONS.map(p => <option key={p.value} value={p.value}>{p.label}</option>)}

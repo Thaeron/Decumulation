@@ -38,6 +38,18 @@ export interface AssumptionOverrides {
   defaultLifReferenceRate?: number;
 }
 
+export interface CustomStrategyInput {
+  id: string;
+  name: string;
+  /** "maxIncomeForYears": solve for the level payment that depletes the pool over N years.
+   *  "maxYearsForIncome": solve for how many years a level payment of X per year will last. */
+  type: "maxIncomeForYears" | "maxYearsForIncome";
+  years?: number;
+  incomeAmount?: number;
+  /** Include TFSA & non-registered balances in the level-payment pool (default: false — RRIF/LIF only). */
+  includeTfsaNonReg?: boolean;
+}
+
 export interface SimulationInput {
   personal: PersonalInfo;
   accounts: AccountInputs;
@@ -47,6 +59,7 @@ export interface SimulationInput {
   strategyOptions?: {
     equalPaymentHorizonYears?: number;
   };
+  customStrategies?: CustomStrategyInput[];
 }
 
 export interface YearRow {
@@ -82,6 +95,7 @@ export interface StrategyResult {
   id: string;
   name: string;
   description: string;
+  isCustom?: boolean;
   years: YearRow[];
   totals: {
     totalLifetimeTax: number;

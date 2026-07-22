@@ -56,7 +56,19 @@ simulateRouter.post("/", (req: Request, res: Response) => {
       dividends: req.body.additionalIncome?.dividends ?? 0,
       other: req.body.additionalIncome?.other ?? 0
     },
-    assumptions: req.body.assumptions ?? {}
+    assumptions: req.body.assumptions ?? {},
+    customStrategies: Array.isArray(req.body.customStrategies)
+      ? req.body.customStrategies
+          .filter((c: any) => c && typeof c === "object" && (c.type === "maxIncomeForYears" || c.type === "maxYearsForIncome"))
+          .map((c: any, i: number) => ({
+            id: c.id || `custom_${i}`,
+            name: c.name || "",
+            type: c.type,
+            years: typeof c.years === "number" ? c.years : undefined,
+            incomeAmount: typeof c.incomeAmount === "number" ? c.incomeAmount : undefined,
+            includeTfsaNonReg: !!c.includeTfsaNonReg
+          }))
+      : []
   };
 
   try {
